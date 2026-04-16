@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroSync — 下一代人工智能平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ─── Hero ─── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 120px 0 80px; text-align: center;
+}
+.hero-inner { max-width: 900px; margin: 0 auto }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 18px 7px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.25);
+  color: var(--primary-light); margin-bottom: 36px;
+  backdrop-filter: blur(8px);
+}
+.hero-badge-dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center; font-size: 11px;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+.hero-title {
+  font-size: clamp(44px, 8.5vw, 96px); font-weight: 900; line-height: 1.0;
+  letter-spacing: -.05em; margin-bottom: 32px;
+}
+.hero-title .line1 { display: block; color: var(--text) }
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  background-size: 200% 200%;
+  animation: gradShift 6s ease infinite;
+}
+@keyframes gradShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.hero-sub {
+  font-size: clamp(16px, 2.2vw, 20px); color: var(--text2);
+  max-width: 600px; margin: 0 auto 48px; line-height: 1.8; font-weight: 400;
+}
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 72px }
+.hero-stats {
+  display: flex; justify-content: center; border-radius: var(--radius);
+  overflow: hidden; max-width: 700px; margin: 0 auto;
+  background: var(--glass); border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+.hero-stat { flex: 1; padding: 24px 16px; text-align: center; border-right: 1px solid var(--border-light) }
+.hero-stat:last-child { border-right: none }
+.hero-stat-num { font-size: 28px; font-weight: 900; color: var(--primary-light); letter-spacing: -.03em }
+.hero-stat-label { font-size: 12px; color: var(--text3); margin-top: 4px; font-weight: 500 }
+
+/* ─── Features ─── */
+.features-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 60px;
+}
+.feat-card { position: relative; overflow: hidden }
+.feat-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(135deg, rgba(59,130,246,.08), transparent);
+  opacity: 0; transition: opacity .35s;
+}
+.feat-card:hover::before { opacity: 1 }
+.feat-card .card-icon { transition: transform .3s }
+.feat-card:hover .card-icon { transform: scale(1.08) }
+
+/* ─── Product ─── */
+.product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 56px }
+.product-visual {
+  border-radius: var(--radius); aspect-ratio: 4/3; position: relative; overflow: hidden;
+}
+.product-visual-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(37,99,235,.25), rgba(245,158,11,.1));
+}
+.product-mockup {
+  position: absolute; inset: 16px; border-radius: var(--radius-sm);
+  background: var(--glass); border: 1px solid var(--border);
+  backdrop-filter: blur(8px); display: flex; flex-direction: column; overflow: hidden;
+}
+.mockup-bar {
+  height: 36px; background: rgba(255,255,255,.04); border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center; padding: 0 14px; gap: 6px;
+}
+.mockup-dot { width: 10px; height: 10px; border-radius: 50% }
+.mockup-dot.r { background: #ff5f57 } .mockup-dot.y { background: #febc2e } .mockup-dot.g { background: #28c840 }
+.mockup-body { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 10px }
+.mockup-row { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08) }
+.mockup-row.w60 { width: 60% } .mockup-row.w80 { width: 80% } .mockup-row.w45 { width: 45% } .mockup-row.w70 { width: 70% }
+.mockup-card-row { display: flex; gap: 10px; margin-top: 6px }
+.mockup-mini-card { flex: 1; height: 60px; border-radius: var(--radius-xs); background: var(--glass); border: 1px solid var(--border-light) }
+.mockup-mini-card.accent { background: rgba(59,130,246,.18); border-color: rgba(59,130,246,.3) }
+.product-content h3 { font-size: 34px; font-weight: 900; letter-spacing: -.03em; margin-bottom: 16px }
+.product-content p { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 28px }
+.product-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px }
+.product-tag {
+  padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--glass); border: 1px solid var(--border); color: var(--text2);
+}
+
+/* ─── Testimonials ─── */
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 60px }
+.testi-card { transition: transform .35s cubic-bezier(.22,1,.36,1) }
+.testi-card:hover { transform: translateY(-4px) }
+.testi-stars { color: var(--accent); font-size: 13px; letter-spacing: 3px; margin-bottom: 14px }
+.testi-text { font-size: 14px; color: var(--text2); line-height: 1.75; margin-bottom: 22px; font-style: italic }
+.testi-author { display: flex; align-items: center; gap: 12px }
+.testi-avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; color: #fff; border: 2px solid var(--border);
+}
+.testi-name { font-size: 14px; font-weight: 700 }
+.testi-role { font-size: 12px; color: var(--text3); margin-top: 2px }
+
+/* ─── CTA ─── */
+.cta-banner {
+  border-radius: var(--radius); padding: 80px 60px; text-align: center;
+  position: relative; overflow: hidden; margin: 0 28px;
+  background: linear-gradient(135deg, rgba(37,99,235,.18), rgba(245,158,11,.08));
+  border: 1px solid rgba(59,130,246,.2);
+  backdrop-filter: blur(28px);
+}
+.cta-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 90% 60% at 50% -10%, rgba(59,130,246,.2), transparent 60%);
+}
+.cta-banner-content { position: relative; z-index: 1 }
+.cta-banner h2 { font-size: clamp(28px, 4vw, 52px); font-weight: 900; letter-spacing: -.04em; margin-bottom: 18px }
+.cta-banner p { font-size: 17px; color: var(--text2); max-width: 500px; margin: 0 auto 40px; line-height: 1.7 }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap }
+
+/* ─── 响应式 ─── */
+@media(max-width: 900px) {
+  .features-grid, .testi-grid { grid-template-columns: 1fr 1fr }
+  .product-grid { grid-template-columns: 1fr }
+}
+@media(max-width: 600px) {
+  .hero-stats { flex-direction: column }
+  .hero-stat { border-right: none; border-bottom: 1px solid var(--border-light) }
+  .hero-stat:last-child { border-bottom: none }
+  .cta-banner { padding: 48px 24px; margin: 0 16px }
+  .features-grid, .testi-grid { grid-template-columns: 1fr }
+}
+</style>
+</head>
+<body>
+
+<!-- 背景 -->
+<div class="bg-canvas"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="noise"></div>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-logo">NeuroSync</div>
+  <div class="nav-links">
+    <a href="features.html">功能</a>
+    <a href="product.html">产品</a>
+    <a href="pricing.html">定价</a>
+    <a href="#">文档</a>
+    <a href="#">博客</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-login">登录</a>
+    <a href="pricing.html" class="nav-cta">免费开始</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- Hero -->
+<section class="hero container">
+  <div class="hero-inner">
+    <div class="hero-badge reveal">
+      <span class="hero-badge-dot">✦</span>
+      NeuroSync v3.0 全新发布 — 性能提升 300%
+    </div>
+    <h1 class="hero-title reveal delay-1">
+      <span class="line1">用 AI 重新定义</span>
+      <span class="line2">工作的边界</span>
+    </h1>
+    <p class="hero-sub reveal delay-2">
+      NeuroSync 是面向未来的 AI 智能平台，整合大语言模型、多模态理解、代码生成与数据分析，
+      助力企业和个人释放无限生产力。
+    </p>
+    <div class="hero-btns reveal delay-3">
+      <a href="pricing.html" class="btn-primary">立即免费试用 →</a>
+      <a href="product.html" class="btn-outline">观看产品演示</a>
+    </div>
+    <div class="hero-stats reveal delay-4">
+      <div class="hero-stat">
+        <div class="hero-stat-num">50万+</div>
+        <div class="hero-stat-label">活跃用户</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10B+</div>
+        <div class="hero-stat-label">API 调用量</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">99.9%</div>
+        <div class="hero-stat-label">服务可用性</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">500+</div>
+        <div class="hero-stat-label">企业客户</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 功能 -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-eyebrow reveal">核心能力</div>
+    <h2 class="section-title reveal delay-1">专为下一代应用而构建</h2>
+    <p class="section-desc reveal delay-2">集成最先进的大模型能力，覆盖从开发到运营的全场景需求。</p>
+    <div class="features-grid">
+      <div class="feat-card card glass glass-hover reveal delay-1">
+        <div class="card-icon">🧠</div>
+        <h3 class="card-title">多模态大模型</h3>
+        <p class="card-desc">支持文本、图像、音频、视频的统一理解与生成，API 一键调用，轻松集成到任何应用。</p>
+        <span class="tag">GPT-4 级别</span>
+      </div>
+      <div class="feat-card card glass glass-hover reveal delay-2">
+        <div class="card-icon">⚡</div>
+        <h3 class="card-title">极速推理引擎</h3>
+        <p class="card-desc">自研推理优化技术，响应速度较传统方案提升 5 倍，延迟低至 50ms 以内，流式输出。</p>
+        <span class="tag">50ms 延迟</span>
+      </div>
+      <div class="feat-card card glass glass-hover reveal delay-3">
+        <div class="card-icon">🔒</div>
+        <h3 class="card-title">企业级安全</h3>
+        <p class="card-desc">端到端加密、私有化部署、SOC2 合规认证，保障数据主权，满足金融、医疗等高合规行业。</p>
+        <span class="tag">SOC2 认证</span>
+      </div>
+      <div class="feat-card card glass glass-hover reveal delay-1">
+        <div class="card-icon">🔌</div>
+        <h3 class="card-title">一站式 API</h3>
+        <p class="card-desc">统一的 API 接口，100+ 预置模型，SDK 支持 Python、Go、Node.js，5 分钟完成集成。</p>
+        <span class="tag">100+ 模型</span>
+      </div>
+      <div class="feat-card card glass glass-hover reveal delay-2">
+        <div class="card-icon">📊</div>
+        <h3 class="card-title">智能数据分析</h3>
+        <p class="card-desc">自然语言对话式分析，自动生成可视化报表，无需 SQL，几秒内获取深度数据洞察。</p>
+        <span class="tag">零代码分析</span>
+      </div>
+      <div class="feat-card card glass glass-hover reveal delay-3">
+        <div class="card-icon">🌍</div>
+        <h3 class="card-title">全球加速网络</h3>
+        <p class="card-desc">覆盖全球 30+ 区域的边缘节点，就近接入，跨国调用同速响应，全球一致体验。</p>
+        <span class="tag">30+ 区域</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 产品 -->
+<section class="section" style="background: transparent;" id="product">
+  <div class="container">
+    <div class="section-eyebrow reveal">产品</div>
+    <h2 class="section-title reveal delay-1">NeuroSync Studio</h2>
+    <div class="product-grid">
+      <div class="product-visual glass reveal delay-1">
+        <div class="product-visual-bg"></div>
+        <div class="product-mockup">
+          <div class="mockup-bar">
+            <div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-row w80"></div>
+            <div class="mockup-row w60"></div>
+            <div class="mockup-card-row">
+              <div class="mockup-mini-card accent"></div>
+              <div class="mockup-mini-card"></div>
+              <div class="mockup-mini-card"></div>
+            </div>
+            <div class="mockup-row w70" style="margin-top:8px"></div>
+            <div class="mockup-row w45"></div>
+            <div class="mockup-card-row">
+              <div class="mockup-mini-card"></div>
+              <div class="mockup-mini-card accent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="product-content reveal delay-2">
+        <h3>可视化 AI 应用构建平台</h3>
+        <p>无需编码，拖拽式创建智能客服、内容生成、知识库问答等 AI 应用。内置监控仪表盘、A/B 测试和版本管理，让 AI 应用上线更快、更稳。</p>
+        <div class="product-tags">
+          <span class="product-tag">无代码构建</span>
+          <span class="product-tag">可视化编排</span>
+          <span class="product-tag">实时监控</span>
+          <span class="product-tag">A/B 测试</span>
+        </div>
+        <a href="product.html" class="btn-primary">了解更多 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 用户评价 -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-eyebrow reveal">用户评价</div>
+    <h2 class="section-title reveal delay-1">被全球创新者信赖</h2>
+    <div class="testi-grid">
+      <div class="testi-card card glass reveal delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"NeuroSync 将我们的内容生产效率提升了 8 倍。AI 助手不仅能生成文案，还能精准理解品牌调性，完全超出预期。"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">李</div>
+          <div><div class="testi-name">李明辉</div><div class="testi-role">字节跳动 · 内容总监</div></div>
+        </div>
+      </div>
+      <div class="testi-card card glass reveal delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"接入 NeuroSync API 后，智能客服满意度从 72% 提升到 94%。响应速度极快，用户体验大幅改善，强烈推荐。"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">张</div>
+          <div><div class="testi-name">张晓文</div><div class="testi-role">蚂蚁集团 · 技术负责人</div></div>
+        </div>
+      </div>
+      <div class="testi-card card glass reveal delay-3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"原本需要 2 小时的报表分析，现在 5 分钟搞定。数据分析师终于可以把时间花在真正有价值的事情上了。"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">王</div>
+          <div><div class="testi-name">王思远</div><div class="testi-role">美团 · 高级数据分析师</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-bottom:0">
+  <div class="cta-banner glass-strong reveal">
+    <div class="cta-banner-content">
+      <h2>准备好开启 AI 之旅了吗？</h2>
+      <p>加入 50 万+ 用户，用 NeuroSync 释放无限生产力。免费开始，无需信用卡。</p>
+      <div class="cta-btns">
+        <a href="pricing.html" class="btn-accent">立即免费试用</a>
+        <a href="product.html" class="btn-outline">预约演示</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">NeuroSync</div>
+        <p class="footer-desc">下一代人工智能平台，让每个想法都能借助 AI 的力量快速落地。</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">gh</a>
+          <a href="#" class="social-btn">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <ul>
+          <li><a href="product.html">Studio</a></li>
+          <li><a href="#">API 市场</a></li>
+          <li><a href="pricing.html">定价</a></li>
+          <li><a href="#">更新日志</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>开发者</h4>
+        <ul>
+          <li><a href="#">文档中心</a></li>
+          <li><a href="#">API 参考</a></li>
+          <li><a href="#">SDK 下载</a></li>
+          <li><a href="#">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>公司</h4>
+        <ul>
+          <li><a href="#">关于我们</a></li>
+          <li><a href="#">技术博客</a></li>
+          <li><a href="#">加入我们</a></li>
+          <li><a href="#">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NeuroSync AI. 保留所有权利。</span>
+      <span>京ICP备2026000000号 · 服务条款 · 隐私政策</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- .wrap -->
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  if (window.scrollY > 40) {
+    nav.style.background = 'rgba(3,7,18,.8)';
+    nav.style.borderBottomColor = 'rgba(59,130,246,.15)';
+  } else {
+    nav.style.background = 'rgba(3,7,18,.5)';
+    nav.style.borderBottomColor = 'rgba(255,255,255,.07)';
+  }
+});
+</script>
+</body>
+</html>

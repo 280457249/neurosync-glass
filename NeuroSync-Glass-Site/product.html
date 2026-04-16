@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品 — NeuroSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.page-hero { padding: 140px 0 80px; text-align: center; }
+.page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,.12), transparent 70%); pointer-events:none; }
+.page-hero-inner { max-width:700px; margin:0 auto; position:relative; z-index:1 }
+.page-hero h1 { font-size:clamp(36px,6vw,68px); font-weight:900; letter-spacing:-.05em; line-height:1.05; margin-bottom:20px; background:linear-gradient(135deg,var(--text) 0%,var(--primary-light) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-hero p { font-size:18px; color:var(--text2); line-height:1.75; max-width:520px; margin:0 auto }
+
+/* 产品矩阵 */
+.product-matrix { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:60px }
+.product-tile {
+  border-radius:var(--radius); padding:32px; position:relative; overflow:hidden;
+  cursor:pointer; transition:all .35s cubic-bezier(.22,1,.36,1);
+}
+.product-tile:hover { transform:translateY(-6px); border-color:rgba(59,130,246,.35) }
+.product-tile::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(59,130,246,.06), transparent);
+  opacity:0; transition:opacity .35s;
+}
+.product-tile:hover::before { opacity:1 }
+.product-tile-icon { font-size:40px; margin-bottom:20px }
+.product-tile h3 { font-size:22px; font-weight:800; margin-bottom:10px }
+.product-tile p { font-size:14px; color:var(--text2); line-height:1.7; margin-bottom:20px }
+.product-tile-tags { display:flex; flex-wrap:wrap; gap:6px }
+.product-tile-tag { padding:3px 10px; border-radius:999px; font-size:11px; font-weight:600; background:var(--glass); border:1px solid var(--border); color:var(--text2) }
+.product-tile-arrow { position:absolute; bottom:28px; right:28px; font-size:18px; color:var(--primary-light); opacity:0; transform:translateX(-8px); transition:all .3s }
+.product-tile:hover .product-tile-arrow { opacity:1; transform:translateX(0) }
+.product-tile-featured { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center }
+.product-tile-featured::after { content:none }
+
+/* API 演示 */
+.api-demo { margin-top:80px }
+.api-demo-card {
+  border-radius:var(--radius); overflow:hidden;
+  background:var(--glass); border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+}
+.api-demo-bar {
+  height:44px; background:rgba(255,255,255,.04);
+  border-bottom:1px solid var(--border-light);
+  display:flex; align-items:center; padding:0 16px; gap:8px;
+}
+.api-demo-dot { width:12px; height:12px; border-radius:50% }
+.api-demo-dot.r{background:#ff5f57} .api-demo-dot.y{background:#febc2e} .api-demo-dot.g{background:#28c840}
+.api-demo-title { font-size:12px; color:var(--text3); margin-left:8px }
+.api-demo-body { display:grid; grid-template-columns:1fr 1fr; }
+.api-demo-code { padding:24px; border-right:1px solid var(--border-light) }
+.api-demo-code pre { font-family:'JetBrains Mono',monospace; font-size:13px; line-height:1.8; color:var(--text) }
+.api-demo-code .kw{color:#93c5fd} .api-demo-code .fn{color:#86efac} .api-demo-code .str{color:#fca5a5} .api-demo-code .cm{color:var(--text3)}
+.api-demo-result { padding:24px }
+.api-demo-result-label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text3); margin-bottom:16px }
+.api-demo-result-box { border-radius:var(--radius-sm); padding:20px; background:var(--bg); border:1px solid var(--border); font-size:13px; color:var(--text2); line-height:1.8 }
+.api-demo-result-box .result-key { color:var(--primary-light) } .api-demo-result-box .result-val { color:var(--accent) }
+
+/* 集成生态 */
+.integration-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:48px }
+.integ-card {
+  border-radius:var(--radius-sm); padding:20px 12px; text-align:center;
+  background:var(--glass); border:1px solid var(--border); transition:all .3s;
+}
+.integ-card:hover { border-color:rgba(59,130,246,.3); transform:translateY(-3px) }
+.integ-card-icon { font-size:28px; margin-bottom:10px }
+.integ-card h4 { font-size:12px; font-weight:700 }
+.integ-card p { font-size:10px; color:var(--text3); margin-top:4px }
+
+@media(max-width:900px) { .product-matrix{grid-template-columns:1fr} .product-tile-featured{grid-template-columns:1fr} .api-demo-body{grid-template-columns:1fr} .api-demo-code{border-right:none;border-bottom:1px solid var(--border-light)} .integration-grid{grid-template-columns:repeat(3,1fr)} }
+@media(max-width:600px) { .integration-grid{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+<div class="noise"></div>
+
+<nav class="nav">
+  <div class="nav-logo">NeuroSync</div>
+  <div class="nav-links">
+    <a href="features.html">功能</a>
+    <a href="product.html" class="active">产品</a>
+    <a href="pricing.html">定价</a>
+    <a href="#">文档</a><a href="#">博客</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-login">登录</a>
+    <a href="pricing.html" class="nav-cta">免费开始</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section class="page-hero container">
+  <div class="page-hero-inner">
+    <div class="section-eyebrow reveal">产品矩阵</div>
+    <h1 class="reveal delay-1">四大核心产品<br>全场景覆盖</h1>
+    <p class="reveal delay-2">从无代码构建到深度 API 集成，NeuroSync 提供完整的产品线，满足不同规模团队的需求。</p>
+  </div>
+</section>
+
+<!-- 产品矩阵 -->
+<div class="container">
+  <div class="product-matrix">
+    <!-- Studio 特色产品 -->
+    <div class="product-tile product-tile-featured glass reveal delay-1">
+      <div>
+        <div class="product-tile-icon">🎨</div>
+        <h3>NeuroSync Studio</h3>
+        <p>可视化 AI 应用构建平台。拖拽式创建智能客服、内容生成、知识库问答等应用。内置监控仪表盘、A/B 测试和版本管理，无需编码，5 分钟上线。</p>
+        <div class="product-tile-tags">
+          <span class="product-tile-tag">无代码</span>
+          <span class="product-tile-tag">可视化编排</span>
+          <span class="product-tile-tag">实时监控</span>
+          <span class="product-tile-tag">A/B 测试</span>
+          <span class="product-tile-tag">版本管理</span>
+        </div>
+      </div>
+      <div style="background:var(--glass);border-radius:var(--radius-sm);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:64px;backdrop-filter:blur(16px);border:1px solid var(--border)">🎨</div>
+    </div>
+
+    <!-- API -->
+    <div class="product-tile glass reveal delay-2">
+      <div class="product-tile-icon">🔌</div>
+      <h3>NeuroSync API</h3>
+      <p>统一的模型 API，100+ 预置模型一键调用。RESTful + WebSocket 接口，SDK 支持 Python、Go、Node.js、Java。</p>
+      <div class="product-tile-tags">
+        <span class="product-tile-tag">100+ 模型</span>
+        <span class="product-tile-tag">REST / WS</span>
+        <span class="product-tile-tag">多语言 SDK</span>
+      </div>
+      <span class="product-tile-arrow">→</span>
+    </div>
+
+    <!-- Engine -->
+    <div class="product-tile glass reveal delay-2">
+      <div class="product-tile-icon">⚙️</div>
+      <h3>NeuroSync Engine</h3>
+      <p>高性能推理引擎，支持私有化部署。自带模型压缩、量化、动态批处理，适配 NVIDIA / 昇腾 / 昆仑等主流 GPU。</p>
+      <div class="product-tile-tags">
+        <span class="product-tile-tag">私有化部署</span>
+        <span class="product-tile-tag">模型压缩</span>
+        <span class="product-tile-tag">多硬件</span>
+      </div>
+      <span class="product-tile-arrow">→</span>
+    </div>
+
+    <!-- Agent -->
+    <div class="product-tile glass reveal delay-3">
+      <div class="product-tile-icon">🤖</div>
+      <h3>NeuroSync Agent</h3>
+      <p>企业级 AI Agent 框架，支持多智能体协作、长程规划、工具调用。与外部系统深度集成，可自主执行复杂任务链。</p>
+      <div class="product-tile-tags">
+        <span class="product-tile-tag">多智能体</span>
+        <span class="product-tile-tag">工具调用</span>
+        <span class="product-tile-tag">长程规划</span>
+      </div>
+      <span class="product-tile-arrow">→</span>
+    </div>
+
+    <!-- DataHub -->
+    <div class="product-tile glass reveal delay-3">
+      <div class="product-tile-icon">📊</div>
+      <h3>NeuroSync DataHub</h3>
+      <p>企业知识库与数据管理平台。自动采集、清洗、索引企业文档，支持向量化检索与语义精确匹配。</p>
+      <div class="product-tile-tags">
+        <span class="product-tile-tag">向量检索</span>
+        <span class="product-tile-tag">知识库</span>
+        <span class="product-tile-tag">多格式支持</span>
+      </div>
+      <span class="product-tile-arrow">→</span>
+    </div>
+  </div>
+</div>
+
+<!-- API 演示 -->
+<div class="container">
+  <div class="api-demo reveal">
+    <div class="section-eyebrow">API 示例</div>
+    <h2 class="section-title reveal delay-1">三行代码接入 AI 能力</h2>
+    <div class="api-demo-card reveal delay-2">
+      <div class="api-demo-bar">
+        <div class="api-demo-dot r"></div>
+        <div class="api-demo-dot y"></div>
+        <div class="api-demo-dot g"></div>
+        <span class="api-demo-title">Python SDK 示例</span>
+      </div>
+      <div class="api-demo-body">
+        <div class="api-demo-code">
+<pre><span class="cm"># pip install neurosync-sdk</span>
+<span class="kw">import</span> NeuroSync
+
+<span class="cm"># 初始化客户端</span>
+client = NeuroSync.<span class="fn">Client</span>(
+    api_key=<span class="str">"your-api-key"</span>
+)
+
+<span class="cm"># 一行调用多模态模型</span>
+response = client.models.<span class="fn">generate</span>(
+    model=<span class="str">"neurosync-gpt4"</span>,
+    prompt=<span class="str">"分析这份销售报告的关键趋势"</span>,
+    file=<span class="str">"report.pdf"</span>
+)
+
+<span class="kw">print</span>(response.<span class="fn">result</span>)
+<span class="cm"># → 关键趋势: Q3 营收增长 23%，华南区域贡献最大...</span></pre>
+        </div>
+        <div class="api-demo-result">
+          <div class="api-demo-result-label">返回结果</div>
+          <div class="api-demo-result-box">
+<span class="result-key">"status"</span>: <span class="result-val">"success"</span>,<br>
+<span class="result-key">"latency"</span>: <span class="result-val">"48ms"</span>,<br>
+<span class="result-key">"result"</span>: {<br>
+&nbsp;&nbsp;<span class="result-key">"summary"</span>: <span class="result-val">"Q3 营收增长 23%，华南区域贡献最大，环比提升 8%。"</span>,<br>
+&nbsp;&nbsp;<span class="result-key">"insights"</span>: [<span class="result-val">"华南区增速最快"</span>, <span class="result-val">"净利润率提升"</span>],<br>
+&nbsp;&nbsp;<span class="result-key">"confidence"</span>: <span class="result-val">0.94</span><br>
+}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 集成生态 -->
+<div class="container">
+  <div class="reveal" style="margin-top:80px">
+    <div class="section-eyebrow">集成生态</div>
+    <h2 class="section-title reveal delay-1">与你的工具无缝衔接</h2>
+    <div class="integration-grid reveal delay-2">
+      <div class="integ-card"><div class="integ-card-icon">📊</div><h4>Notion</h4><p>笔记集成</p></div>
+      <div class="integ-card"><div class="integ-card-icon">💬</div><h4>Slack</h4><p>团队协作</p></div>
+      <div class="integ-card"><div class="integ-card-icon">📧</div><h4>钉钉/飞书</h4><p>企业通讯</p></div>
+      <div class="integ-card"><div class="integ-card-icon">🗃️</div><h4>Supabase</h4><p>数据库</p></div>
+      <div class="integ-card"><div class="integ-card-icon">🔧</div><h4>Zapier</h4><p>自动化</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="section" style="padding-bottom:0">
+  <div class="container">
+    <div class="cta-banner glass-strong reveal" style="text-align:center;padding:60px 40px;border-radius:20px;background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(245,158,11,.08));border:1px solid rgba(59,130,246,.2)">
+      <h2 style="font-size:clamp(24px,3.5vw,42px);font-weight:900;letter-spacing:-.04em;margin-bottom:14px">从免费开始，体验全部产品</h2>
+      <p style="font-size:16px;color:var(--text2);margin-bottom:32px">无门槛接入，立即体验 NeuroSync 全产品线</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a href="pricing.html" class="btn-accent">免费试用 →</a>
+        <a href="features.html" class="btn-outline">查看功能 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">NeuroSync</div><p class="footer-desc">下一代人工智能平台，让每个想法都能借助 AI 的力量快速落地。</p><div class="footer-social"><a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">in</a><a href="#" class="social-btn">gh</a></div></div>
+      <div class="footer-col"><h4>产品</h4><ul><li><a href="product.html">Studio</a></li><li><a href="pricing.html">定价</a></li><li><a href="features.html">功能</a></li></ul></div>
+      <div class="footer-col"><h4>开发者</h4><ul><li><a href="#">文档中心</a></li><li><a href="#">API 参考</a></li></ul></div>
+      <div class="footer-col"><h4>公司</h4><ul><li><a href="#">关于我们</a></li><li><a href="#">联系我们</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NeuroSync AI.</span><span>京ICP备2026000000号</span></div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  nav.style.background = window.scrollY > 40 ? 'rgba(3,7,18,.8)' : 'rgba(3,7,18,.5)';
+});
+</script>
+</body>
+</html>
